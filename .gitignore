@@ -1,7 +1,6 @@
 # Datasets (keep data/README.md)
-*/data/*
-!*/data/README.md
-data/
+**/data/*
+!**/data/README.md
 
 # Large model weights & checkpoints (>50 MB) and caches
 *.pt
