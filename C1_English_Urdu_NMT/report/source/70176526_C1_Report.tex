@@ -1,0 +1,32 @@
+\documentclass[10pt,conference,a4paper]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\begin{document}
+\title{Task C1: English-to-Urdu Neural Machine Translation}
+\author{\IEEEauthorblockN{Hamza Naveed | Roll No. 70176526 | Section A}
+\IEEEauthorblockA{Department of Intelligent Systems, The University of Lahore\\
+Repository: \url{https://github.com/hamza-naveed-spiders/AI101-ML-Assignment-70176526} | Instructor: Dr. Muhammad Awais}}
+\maketitle
+\section{Introduction}
+We clean OPUS-100 English--Urdu, train an 8k SentencePiece BiGRU+Bahdanau model on 50,000 pairs, and compare greedy vs. beam ($k=4$) decoding against pretrained MarianMT (\texttt{opus-mt-en-ur}) on 2,000 test pairs.
+\section{Problem Statement}
+Sequence-to-sequence English-to-Urdu NMT evaluated via corpus sacreBLEU and chrF on 2,000 test pairs.
+\section{Dataset Used}
+OPUS-100 \texttt{en-ur} [1]: 753,913 raw train $\to$ 431,215 cleaned $\to$ 50,000 subset; 1,555 clean val; 2,000 test.
+\section{Dataset Statistics}
+8k BPE reduces test OOV from 5.96\%/4.74\% (word-level) to 0.391\%/1.264\%. See \texttt{figures/c1\_eda.png}.
+\section{Methodology}
+1-layer BiGRU encoder (128-d) + GRU decoder (128-d) with Bahdanau attention trained 4 epochs on CPU (3,850s, best val loss 6.0245) vs. pretrained MarianMT [2].
+\section{Results and Analysis}
+Model 1 achieves 2.38 (Greedy) / 2.64 (Beam $k=4$) sacreBLEU (15.68 chrF); MarianMT achieves 24.00 sacreBLEU (41.18 chrF). See \texttt{figures/c1\_results.png} and \texttt{figures/c1\_attention.png}.
+\section{Conclusion}
+SentencePiece BPE and beam search help, while GPU Transformer scaling is needed to close the gap with MarianMT.
+\section*{AI Use Disclosure}
+I used Claude / Antigravity AI Assistant for PyTorch seq2seq scaffolding and report typesetting. All experiments and results were produced and verified by me.
+\begin{thebibliography}{2}
+\bibitem{opus100} B. Zhang et al., ``Improving massively multilingual neural machine translation,'' \emph{ACL}, 2020.
+\bibitem{opusmt} J. Tiedemann and S. Thottingal, ``OPUS-MT,'' \emph{EAMT}, 2020.
+\end{thebibliography}
+\end{document}
