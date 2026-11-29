@@ -1,0 +1,32 @@
+\documentclass[10pt,conference,a4paper]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\begin{document}
+\title{Task B2: Predicting Wine Critic Scores from Tasting Notes and Metadata}
+\author{\IEEEauthorblockN{Hamza Naveed | Roll No. 70176526 | Section A}
+\IEEEauthorblockA{Department of Intelligent Systems, The University of Lahore\\
+Repository: \url{https://github.com/hamza-naveed-spiders/AI101-ML-Assignment-70176526} | Instructor: Dr. Muhammad Awais}}
+\maketitle
+\section{Introduction}
+Ridge regression combining price, origin metadata, and TF-IDF tasting notes on 119,955 deduplicated WineEnthusiast reviews achieves test RMSE 1.4715 points ($R^2 = 0.7741$), outperforming metadata alone (RMSE 2.0947).
+\section{Problem Statement}
+Predict critic points ($80$--$100$) evaluated via MAE, RMSE, and $R^2$ after removing 10,016 duplicate reviews.
+\section{Dataset Used}
+Kaggle Wine Reviews [1]: 129,971 raw, 119,955 unique (95,964 train / 11,995 val / 11,996 test).
+\section{Dataset Statistics}
+Points mean $88.44 \pm 3.09$; $r(\log\text{price}, \text{points}) = 0.6177$. See \texttt{figures/b2\_eda.png}.
+\section{Methodology}
+\texttt{ColumnTransformer} with \texttt{log(price)} median imputation + missingness flag, top-40 one-hot categories, and 20k (1,2)-gram TF-IDF fitted on train only.
+\section{Results and Analysis}
+Ridge ($\alpha=3.0$) wins (MAE 1.1535, RMSE 1.4715, $R^2$ 0.7741). Tasting notes add $+0.2319$ $R^2$ over metadata. Extremes (80--84 MAE 1.4625, 95--100 MAE 1.9654) show regression to the mean. Without deduplication, RMSE drops artificially to 1.4353. See \texttt{figures/b2\_results.png}.
+\section{Conclusion}
+Linear Ridge excels on sparse tasting-note TF-IDF; transformer embeddings could improve tail predictions.
+\section*{AI Use Disclosure}
+I used Claude / Antigravity AI Assistant for notebook scaffolding and report typesetting. All experiments and results were produced and verified by me.
+\begin{thebibliography}{2}
+\bibitem{wine} Z. Thoutt, ``Wine Reviews (WineEnthusiast),'' Kaggle, 2017.
+\bibitem{sklearn} F. Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \emph{JMLR}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
