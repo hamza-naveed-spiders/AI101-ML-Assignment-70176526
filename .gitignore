@@ -1,0 +1,42 @@
+# Datasets (keep data/README.md)
+*/data/*
+!*/data/README.md
+data/
+
+# Large model weights & checkpoints (>50 MB) and caches
+*.pt
+*.pth
+*.h5
+*.hdf5
+*.pkl
+*.joblib
+*.bin
+*.safetensors
+*.npy
+*.npz
+cached_features/
+checkpoints/
+model_cache/
+
+# Virtual environments & Python artifacts
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fdb_latexmk
+*.fls
+*.synctex.gz
+
+# OS & temporary files
+.DS_Store
+Thumbs.db
+_pdf_qa/
+tmp/
