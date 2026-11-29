@@ -1,0 +1,32 @@
+\documentclass[10pt,conference,a4paper]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\begin{document}
+\title{Task C2: Abstractive Summarisation of BBC News Articles}
+\author{\IEEEauthorblockN{Hamza Naveed | Roll No. 70176526 | Section A}
+\IEEEauthorblockA{Department of Intelligent Systems, The University of Lahore\\
+Repository: \url{https://github.com/hamza-naveed-spiders/AI101-ML-Assignment-70176526} | Instructor: Dr. Muhammad Awais}}
+\maketitle
+\section{Introduction}
+We compare Lead-1, a from-scratch BiGRU+Luong attention model, and fine-tuned \texttt{t5-small} on 20k/1k/1k XSum subsets. T5-small reaches 18.51 ROUGE-1, 2.83 ROUGE-2, and 14.22 ROUGE-L.
+\section{Problem Statement}
+Single-sentence abstractive summarisation evaluated via ROUGE-1/2/L (F1) and hallucination audit.
+\section{Dataset Used}
+EdinburghNLP/xsum [1]: 20,000 train, 1,000 val, 1,000 test (seed 42).
+\section{Dataset Statistics}
+Mean article 372.5 words (p95 924.0), summary 21.1 words, 18.62x compression, 86.60\% novel bigrams. See \texttt{figures/c2\_eda.png}.
+\section{Methodology}
+Lead-1 vs. 1-layer BiGRU+Luong (64-d, 3 epochs, 6,452s CPU) vs. frozen-encoder \texttt{t5-small} [2] (2 epochs, 254.4s train, 319.6s beam decoding with \texttt{no\_repeat\_ngram\_size=3}).
+\section{Results and Analysis}
+T5-small leads (18.51 / 2.83 / 14.22) with 0/20 ungrounded entity hallucinations; BiGRU suffers multi-word repetition loops. See \texttt{figures/c2\_results.png}.
+\section{Conclusion}
+T5-small outperforms extractive and RNN baselines; full-GPU \texttt{bart-base} with longer context is next.
+\section*{AI Use Disclosure}
+I used Claude / Antigravity AI Assistant for PyTorch/T5 scaffolding and report typesetting. All experiments and results were produced and verified by me.
+\begin{thebibliography}{2}
+\bibitem{xsum} S. Narayan, S. B. Cohen, and M. Lapata, ``Don't give me the details, just the summary!,'' \emph{EMNLP}, 2018.
+\bibitem{t5} C. Raffel et al., ``Exploring the limits of transfer learning,'' \emph{JMLR}, vol. 21, 2020.
+\end{thebibliography}
+\end{document}
