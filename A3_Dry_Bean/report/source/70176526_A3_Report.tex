@@ -1,0 +1,32 @@
+\documentclass[10pt,conference,a4paper]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\begin{document}
+\title{Task A3: Dry Bean Variety Recognition from Shape Features}
+\author{\IEEEauthorblockN{Hamza Naveed | Roll No. 70176526 | Section A}
+\IEEEauthorblockA{Department of Intelligent Systems, The University of Lahore\\
+Repository: \url{https://github.com/hamza-naveed-spiders/AI101-ML-Assignment-70176526} | Instructor: Dr. Muhammad Awais}}
+\maketitle
+\section{Introduction}
+We evaluate linear, RBF SVM, Random Forest, and MLP classifiers on the UCI Dry Bean dataset. Tuned MLPClassifier achieves 92.37\% accuracy and 0.9363 macro-F1, while $k=8$ PCA components retain 99.98\% of best macro-F1.
+\section{Problem Statement}
+Given $\mathbf{x} \in \mathbb{R}^{16}$ shape features, learn $f: \mathbf{x} \mapsto y \in \{0,\dots,6\}$ predicting bean variety, evaluated via macro-F1 under class imbalance (3,546 Dermason vs. 522 Bombay).
+\section{Dataset Used}
+UCI Dry Bean Dataset (ID 602, CC BY 4.0) [1]: 13,611 raw rows, 0 missing values, 68 exact duplicates removed leaving 13,543 unique records (9,480 train / 2,031 val / 2,032 test).
+\section{Dataset Statistics}
+21 feature pairs have $|r| \ge 0.90$. See \texttt{figures/a3\_eda.png}.
+\section{Methodology}
+Stratified 70/15/15 split (seed 42), \texttt{StandardScaler} on train only, validation tuning of Logistic Regression, SVM-RBF (with and without class\_weight='balanced'), Random Forest, and MLPClassifier.
+\section{Results and Analysis}
+MLPClassifier wins (Acc 0.9237, Macro-F1 0.9363). Class weighting slightly lowers LogReg Macro-F1 ($0.9350 \to 0.9327$) because Bombay is already linearly separable. DERMASON vs. SIRA accounts for 80/155 errors. PCA $k=8$ yields 0.9361 Macro-F1 (99.98\% of full). See \texttt{figures/a3\_results.png}.
+\section{Conclusion}
+MLP and RBF SVM excel on shape features; $k=8$ PCA suffices; colour/texture features would further separate Dermason and Sira.
+\section*{AI Use Disclosure}
+I used Claude / Antigravity AI Assistant for notebook scaffolding, figure formatting, and report typesetting. All experiments, results, and analysis were produced and verified by me.
+\begin{thebibliography}{2}
+\bibitem{koklu2020} M. Koklu and I. A. Ozkan, ``Multiclass classification of dry beans using computer vision and machine learning techniques,'' \emph{Comput. Electron. Agric.}, vol. 174, 105507, 2020.
+\bibitem{sklearn} F. Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \emph{JMLR}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
