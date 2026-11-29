@@ -1,0 +1,32 @@
+\documentclass[10pt,conference,a4paper]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\begin{document}
+\title{Task A1: Breast Cancer Diagnosis from Cell-Nucleus Measurements}
+\author{\IEEEauthorblockN{Hamza Naveed | Roll No. 70176526 | Section A}
+\IEEEauthorblockA{Department of Intelligent Systems, The University of Lahore\\
+Repository: \url{https://github.com/hamza-naveed-spiders/AI101-ML-Assignment-70176526} | Instructor: Dr. Muhammad Awais}}
+\maketitle
+\section{Introduction}
+We train and evaluate four supervised classifiers on the Breast Cancer Wisconsin (Diagnostic) dataset using leak-free preprocessing pipelines. Tuned Random Forest and RBF SVM achieve 97.37\% accuracy and 0.9630 malignant F1, while threshold calibration ($t=0.260$) lifts malignant recall to 0.9524 at a 0.0698 precision cost.
+\section{Problem Statement}
+Given $\mathbf{x} \in \mathbb{R}^{30}$ cell-nucleus features, learn $f: \mathbf{x} \mapsto y \in \{0,1\}$ ($1=$ malignant), prioritising malignant recall, F1, and ROC-AUC because false negatives are clinically costly.
+\section{Dataset Used}
+UCI Breast Cancer Wisconsin (Diagnostic) (ID 17, CC BY 4.0) [1]: 569 samples (357 benign, 212 malignant), 30 real features, 0 missing/duplicates.
+\section{Dataset Statistics}
+21 feature pairs satisfy $|r| \ge 0.90$. Train/test stratified 80/20 split: 455 / 114. See \texttt{figures/a1\_eda.png}.
+\section{Methodology}
+5-fold stratified \texttt{GridSearchCV} inside \texttt{Pipeline} with \texttt{StandardScaler} on training split only: Logistic Regression ($C=1$), SVM-RBF ($C=10$, scale), Random Forest (100 trees, depth 5), MLP (64).
+\section{Results and Analysis}
+SVM and Random Forest achieve 0.9630 F1 (AUC 0.9927 / 0.9950). Lowering RF threshold to 0.260 achieves 0.9524 recall (FN $3\to 2$, FP $0\to 3$, precision $1.0000\to 0.9302$). Dropping 10 correlated features ($|r|>0.90$) boosts SVM F1 to 0.9639. See \texttt{figures/a1\_results.png}.
+\section{Conclusion}
+Random Forest and RBF SVM with threshold calibration provide high sensitivity with minimal false alarms; Platt calibration is natural future work.
+\section*{AI Use Disclosure}
+I used Claude / Antigravity AI Assistant for notebook scaffolding, plotting layout, and report formatting. All experiments, results, and analysis were produced and verified by me.
+\begin{thebibliography}{2}
+\bibitem{uci17} W. H. Wolberg, W. N. Street, and O. L. Mangasarian, ``Breast Cancer Wisconsin (Diagnostic),'' UCI ML Repository (ID 17), 1995.
+\bibitem{sklearn} F. Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \emph{JMLR}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
