@@ -1,0 +1,32 @@
+\documentclass[10pt,conference,a4paper]{IEEEtran}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\begin{document}
+\title{Task B3: Predicting Star Ratings of E-Commerce Clothing Reviews}
+\author{\IEEEauthorblockN{Hamza Naveed | Roll No. 70176526 | Section A}
+\IEEEauthorblockA{Department of Intelligent Systems, The University of Lahore\\
+Repository: \url{https://github.com/hamza-naveed-spiders/AI101-ML-Assignment-70176526} | Instructor: Dr. Muhammad Awais}}
+\maketitle
+\section{Introduction}
+We train multinomial Logistic Regression, LinearSVC, and LightGBM on Women's E-Commerce Clothing Reviews while strictly excluding \texttt{Recommended IND}. Balanced Logistic Regression ($C=2.0$) leads on 5-class macro-F1 (0.4923, MAE 0.4413), and 3-class reframing reaches 82.07\% accuracy (macro-F1 0.6481).
+\section{Problem Statement}
+5-class ordinal classification ($1$--$5$ stars) evaluated via macro-F1, accuracy, weighted-F1, and ordinal MAE; \texttt{Recommended IND} is excluded to prevent concurrent-submission leakage.
+\section{Dataset Used}
+Kaggle dataset [1]: 23,486 raw rows; 845 empty texts dropped leaving 22,641 (15,848 train / 3,396 val / 3,397 test).
+\section{Dataset Statistics}
+Heavy skew toward 5 stars (12,540 vs. 821 1-star). See \texttt{figures/b3\_eda.png}.
+\section{Methodology}
+\texttt{ColumnTransformer} with numeric metadata, one-hot taxonomy, and 20k (1,2)-gram TF-IDF fitted on train only, comparing \texttt{class\_weight=None} vs. \texttt{'balanced'}.
+\section{Results and Analysis}
+Combined features (macro-F1 0.4923) beat Structured-only (0.2034) and Text-only (0.4848). 547/3,397 predictions swap adjacent ratings 4 and 5. See \texttt{figures/b3\_results.png}.
+\section{Conclusion}
+Balanced linear TF-IDF models and 3-class business framing give actionable triage; contextual transformers would better capture defect negation.
+\section*{AI Use Disclosure}
+I used Claude / Antigravity AI Assistant for notebook scaffolding and report typesetting. All experiments and results were produced and verified by me.
+\begin{thebibliography}{2}
+\bibitem{clothing} Nicapotato, ``Women's E-Commerce Clothing Reviews,'' Kaggle, 2018.
+\bibitem{sklearn} F. Pedregosa et al., ``Scikit-learn: Machine learning in Python,'' \emph{JMLR}, vol. 12, pp. 2825--2830, 2011.
+\end{thebibliography}
+\end{document}
