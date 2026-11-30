@@ -17,3 +17,8 @@ Alternatively, via `ucimlrepo`:
 from ucimlrepo import fetch_ucirepo
 dataset = fetch_ucirepo(id=17)
 ```
+
+## Reproducibility Notes
+- Random seed: `42` (`RANDOM_STATE = 42`).
+- Label convention: re-encoded so `1 = malignant`, `0 = benign`.
+
