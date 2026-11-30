@@ -13,3 +13,8 @@ concrete = fetch_ucirepo(id=165)
 X = concrete.data.features
 y = concrete.data.targets
 ```
+
+## Reproducibility Notes
+- Random seed: `42` (`RANDOM_STATE = 42`).
+- Preprocessing: 25 exact duplicate rows removed before the 80/20 train/test split (`1,005` unique samples retained).
+
